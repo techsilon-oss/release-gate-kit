@@ -1,0 +1,13 @@
+{
+  "junitPath": "test-results/junit.xml",
+  "reportPath": "test-results/release-gate-report.md",
+  "checks": [
+    { "label": "Type check", "ciJob": "Types", "cmd": "npx tsc --noEmit" },
+    {
+      "label": "Unit tests",
+      "ciJob": "Tests",
+      "cmd": "npx vitest run --reporter=junit --outputFile=test-results/junit.xml",
+      "parseJunit": true
+    }
+  ]
+}

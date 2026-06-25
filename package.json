@@ -1,0 +1,20 @@
+{
+  "name": "local-release-gate",
+  "version": "1.0.0",
+  "description": "Stack-agnostic local CI-fallback gate — reproduce your CI checks locally so you can keep shipping when GitHub Actions is unavailable (minutes cap / outage).",
+  "type": "module",
+  "license": "CC0-1.0",
+  "keywords": ["ci", "release", "gate", "github-actions", "fallback", "tsx"],
+  "scripts": {
+    "release-gate": "tsx release-gate.ts",
+    "release-gate:full": "tsx release-gate.ts --full",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0",
+    "vitest": "^3.0.0"
+  }
+}
