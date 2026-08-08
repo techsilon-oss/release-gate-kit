@@ -16,6 +16,34 @@ attach the evidence to the PR, then merge. Vercel/Netlify deploys and most CLIs
 
 ---
 
+## Standalone by design — and where it fits if you want more
+
+**This kit is deliberately its own repo.** It solves exactly one problem, and that problem exists for people who want nothing to do with a governance methodology. Copy two files in, and you are done — no adoption, no conventions, no buy-in.
+
+If you *do* want the surrounding guardrails, this is the bottom layer of three:
+
+```
+  release-gate-kit          ONE capability, standalone   ← you are here
+         ▲ vendored by
+  govkit                    The transferable guardrail spine (Claude Code plugin):
+                            /govkit-init, /sdlc, /govkit-doctor, pre-push hook,
+                            doc-sync runners, tracker convention
+         ▲ consumed by
+  <your house layer>        Org-specific delta: stack runbooks, profiles, cheatsheets
+```
+
+[**govkit**](https://github.com/techsilon-oss/govkit) **vendors a copy of `release-gate.ts`** so its one-command scaffolding works offline. That copy records the version it was vendored at, and `/govkit-doctor` reports it.
+
+### This repo stays canonical
+
+**Fix bugs and add features here**, then re-vendor downstream. Patching a vendored copy forks it, and the fix never reaches anyone else.
+
+If you are reading a `release-gate.ts` inside another project and it carries a "VENDORED FILE" banner, that is a copy — bring the change back here.
+
+> Downstream copies will differ cosmetically: every project runs its own formatter, so line counts and wrapping drift immediately. Compare **behaviour and version**, not bytes — a byte-level drift check reports a diff on every Prettier repo and gets ignored within a week.
+
+---
+
 ## Quick start (drop into an existing project)
 
 1. Copy **`release-gate.ts`** into your repo (e.g. `scripts/release-gate.ts`).
