@@ -1,0 +1,19 @@
+README.md
+  s_ea61bafd530159::t_01f668f343316d 1,3,5,7-11,13,15,17-21,23,25,27-34,36,38,40,42-45,47,49-52,61-63,65,67-70,72,74-87,95-98,100,102,106,121-125,127,129,147-162,164,166-176,180-184
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f3a8a9683fe7ef776d34196a190ecfa171d761d9",
+  "prompts": {},
+  "sessions": {
+    "s_ea61bafd530159": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c5c86d34-9541-423a-9811-4d9ea0436e93",
+        "model": "unknown"
+      },
+      "human_author": "Sujit Gangadharan <45203324+jisujit@users.noreply.github.com>"
+    }
+  }
+}
